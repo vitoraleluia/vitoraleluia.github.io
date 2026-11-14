@@ -31,7 +31,7 @@ const links: LinksMap = {
   },
   cv: {
     label: 'CV',
-    href: '/cv.pdf',
+    href: '/cv',
     icon: 'link',
     target: '_blank',
     rel: 'noopener noreferrer',
@@ -75,7 +75,7 @@ export const siteConfig = {
   bio: 'Software engineer based in Portugal working on systems architecture, distributed backends, and developer tooling.',
   role: 'Software Engineer',
   location: 'Portugal',
-  cvUrl: '/cv.pdf',
+  cvUrl: '/cv',
   avatar: '/images/photo.jpg',
   // Analytics
   analytics: {
