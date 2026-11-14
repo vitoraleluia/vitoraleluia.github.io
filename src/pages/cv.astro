@@ -2,12 +2,13 @@
 import '../styles/cv.css';
 ---
 
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="stylesheet" href="styles.css" />
+
   <title>Vitor Aleluia - CV</title>
 </head>
 
@@ -15,10 +16,10 @@ import '../styles/cv.css';
   <main>
     <p class="print-notice">This CV is print friendly. Use your browser's Print option to save it as PDF.</p>
     <header class="header">
-      <img class="profile-photo" src="/images/photo.jpg" alt="Profile Photo" width="2258" height="3011" />
+      <img class="profile-photo" src="/images/photo.jpg" alt="Portrait of Vitor Aleluia" width="2258" height="3011" />
       <section>
         <h1>Vitor Aleluia</h1>
-        <p>Software Engineer</p>
+        <p class="professional-title">Software Engineer</p>
         <ul class="links">
           <li><a href="mailto:vitor.tome.aleluia@gmail.com" target="_blank">vitor.tome.aleluia@gmail.com</a></li>
           <li><a href="https://www.linkedin.com/in/vitoraleluia" target="_blank">LinkedIn: vitoraleluia</a></li>
@@ -31,9 +32,9 @@ import '../styles/cv.css';
       <h2>Experience</h2>
 
       <article class="experience">
-        <h3>Web developer at Medialivre</h3>
+        <h3>Web Developer</h3>
 
-        <p><time datetime="2024-03">March 2024</time> - Present</p>
+        <p class="entry-meta">Medialivre &middot; <time datetime="2024-03">March 2024</time> &ndash; Present</p>
         <ul>
           <li>Designed and implemented a high-performance API for tracking user visits and feedback, leveraging an
             in-memory
@@ -52,12 +53,12 @@ import '../styles/cv.css';
             users.
           </li>
         </ul>
-        <p><b>Technologies: ASP.NET MVC, React, Typescript, Javascript, Git</b></p>
+        <p><strong>Technologies:</strong> ASP.NET MVC, React, TypeScript, JavaScript, Git</p>
       </article>
 
       <article class="experience">
-        <h3>Associate Software Engineer at Capgemini Engineering</h3>
-        <p><time datetime="2022-07">September 2022</time> - <time datetime="2024-03">March 2024</time></p>
+        <h3>Associate Software Engineer</h3>
+        <p class="entry-meta">Capgemini Engineering &middot; <time datetime="2022-09">September 2022</time> &middot; <time datetime="2024-03">March 2024</time></p>
         <p>Project: Bouygues Telecom</p>
         <ul>
           <li>Developed RESTful and SOAP APIs using Java EE and Spring frameworks, ensuring seamless integration and
@@ -69,20 +70,20 @@ import '../styles/cv.css';
             functionality
             and compatibility of system components and APIs.</li>
         </ul>
-        <p><b>Technologies: Java, Springboot, Docker, SVN, Git</b></p>
+        <p><strong>Technologies:</strong> Java, Spring Boot, Docker, SVN, Git</p>
       </article>
 
     </section>
     <section>
       <h2>Education</h2>
       <article>
-        <h3>Masters in Computer Engineering - Polytechnic University of Castelo Branco</h3>
-        <p><time datetime="2025-10">October 2025</time> - <time datetime="2027-10">Expected October 2027</time></p>
+        <h3>Master&rsquo;s in Computer Engineering</h3>
+        <p class="entry-meta">Polytechnic University of Castelo Branco &middot; <time datetime="2025-10">October 2025</time> &ndash; Expected <time datetime="2027-10">October 2027</time></p>
       </article>
 
       <article>
-        <h3>Bachelors in Computer Engineering - Polytechnic University of Castelo Branco</h3>
-        <p><time datetime="2019-07">September 2019</time> - <time datetime="2022-07">September 2022</time></p>
+        <h3>Bachelor&rsquo;s in Computer Engineering</h3>
+        <p class="entry-meta">Polytechnic University of Castelo Branco &middot; <time datetime="2019-09">September 2019</time> &middot; <time datetime="2022-09">September 2022</time></p>
         <ul>
           <li>Represented Computer Science students in the Pedagogical Council during the academic year 2020/2021.
           </li>
