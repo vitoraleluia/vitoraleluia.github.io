@@ -77,10 +77,6 @@ export const siteConfig = {
   location: 'Portugal',
   cvUrl: '/cv',
   avatar: '/images/photo.jpg',
-  // Analytics
-  analytics: {
-    googleAnalyticsId: 'G-5ZN7Z7BT1J', // Paste GA4 Measurement ID (e.g., 'G-XXXXXXXXXX') here or via PUBLIC_GA_ID env
-  },
   links,
   navLinks: [links.blog, links.links, links.cv],
   socialLinks: [links.github, links.linkedin, links.email, links.rss],

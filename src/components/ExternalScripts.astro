@@ -1,22 +1,6 @@
----
-import { siteConfig } from '../site.config';
-
-const gaId =
-  import.meta.env.PUBLIC_GA_ID ||
-  siteConfig.analytics?.googleAnalyticsId;
----
-
-{gaId && (
-  <>
-    <!-- Google Analytics 4 -->
-    <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`} />
-    <script is:inline define:vars={{ gaId }}>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() {
-        dataLayer.push(arguments);
-      }
-      gtag('js', new Date());
-      gtag('config', gaId);
-    </script>
-  </>
-)}
+<script
+  is:inline
+  defer
+  src="https://analytics.vitoraleluia.com/script.js"
+  data-website-id="0c9985c2-c1a1-4654-9d77-447aad6a4242"
+></script>

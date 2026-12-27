@@ -76,9 +76,9 @@ The website adapts the `@astrojs/starlight` template away from a documentation f
 - **Social Media & OpenGraph Sharing**:
   - 1200x630 branded OpenGraph preview card (`public/og-image.png`) with dark palette and warm amber accents.
   - Linked via `og:image` and `twitter:image` across all pages.
-- **Google Search Console & Google Analytics**:
+- **Google Search Console & Umami**:
   - **Google Search Console**: Configurable via `siteConfig.seo.googleSiteVerification` in `src/site.config.ts` or `PUBLIC_GOOGLE_SITE_VERIFICATION` environment variable. Renders `<meta name="google-site-verification" content="..." />` when configured.
-  - **Google Analytics (GA4)**: Configurable via `siteConfig.analytics.googleAnalyticsId` in `src/site.config.ts` or `PUBLIC_GA_ID` environment variable. Injects asynchronous `gtag.js` script tag when configured.
+  - **Umami** tracks page views via a deferred script in `src/components/ExternalScripts.astro`.
 
 ---
 
@@ -88,7 +88,6 @@ The website adapts the `@astrojs/starlight` template away from a documentation f
   - Author name, bio, site URL (`https://vitoraleluia.com`), social links, and CV URL.
   - `seo.googleSiteVerification`: Verification token for Google Search Console.
   - `seo.defaultOgImage`: Default fallback Open Graph image.
-  - `analytics.googleAnalyticsId`: Measurement ID for Google Analytics 4 (e.g. `G-XXXXXXXXXX`).
 - **Blog Content (`src/content/blog/`)**: Markdown/MDX files managed via Astro Content Collections.
   - Frontmatter schema: `title`, `description`, `pubDate`, `updatedDate`, `tags`, `draft`, `author`.
 - **CV (`public/cv.pdf`)**: Dedicated location for the resume file.
