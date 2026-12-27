@@ -6,6 +6,7 @@ import sitemap from '@astrojs/sitemap';
 // https://astro.build/config
 export default defineConfig({
 	site: 'https://vitoraleluia.com',
+	compressHTML: true,
 	integrations: [
 		sitemap({
 			changefreq: 'weekly',
@@ -24,6 +25,9 @@ export default defineConfig({
 		},
 	},
 	vite: {
+		build: {
+			minify: true,
+		},
 		plugins: [tailwindcss()],
 	},
 });

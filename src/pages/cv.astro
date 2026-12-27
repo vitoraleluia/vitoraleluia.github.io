@@ -1,4 +1,6 @@
 ---
+import { Picture } from 'astro:assets';
+import portrait from '../assets/images/photo.jpg';
 import '../styles/cv.css';
 ---
 
@@ -16,7 +18,18 @@ import '../styles/cv.css';
   <main>
     <p class="print-notice">This CV is print friendly. Use your browser's Print option to save it as PDF.</p>
     <header class="header">
-      <img class="profile-photo" src="/images/photo.jpg" alt="Portrait of Vitor Aleluia" width="2258" height="3011" />
+      <Picture
+        class="profile-photo"
+        src={portrait}
+        alt="Portrait of Vitor Aleluia"
+        formats={['avif']}
+        fallbackFormat="webp"
+        width={96}
+        widths={[96, 192, 288]}
+        sizes="96px"
+        quality={75}
+        priority
+      />
       <section>
         <h1>Vitor Aleluia</h1>
         <p class="professional-title">Software Engineer</p>
