@@ -1,5 +1,6 @@
 ---
 import { Picture } from 'astro:assets';
+import Seo from '../components/Seo.astro';
 import portrait from '../assets/images/photo.jpg';
 import '../styles/cv.css';
 ---
@@ -11,7 +12,7 @@ import '../styles/cv.css';
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 
-  <title>Vitor Aleluia - CV</title>
+  <Seo title="CV" description="Vitor Aleluia’s software engineering experience and education." />
 </head>
 
 <body>
@@ -22,7 +23,7 @@ import '../styles/cv.css';
         class="profile-photo"
         src={portrait}
         alt="Portrait of Vitor Aleluia"
-        formats={['avif']}
+        formats={['']}
         fallbackFormat="webp"
         width={96}
         widths={[96, 192, 288]}

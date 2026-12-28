@@ -1,6 +1,5 @@
 export type LinkKey =
   | 'blog'
-  | 'links'
   | 'cv'
   | 'github'
   | 'linkedin'
@@ -10,7 +9,6 @@ export type LinkKey =
 export interface Link {
   label: string;
   href: string;
-  icon?: 'github' | 'linkedin' | 'email' | 'rss' | 'link';
   description?: string;
   target?: string;
   rel?: string;
@@ -22,24 +20,16 @@ const links: LinksMap = {
   blog: {
     label: 'Blog',
     href: '/blog/',
-    icon: 'link',
-  },
-  links: {
-    label: 'Links',
-    href: '/links/',
-    icon: 'link',
   },
   cv: {
     label: 'CV',
     href: '/cv',
-    icon: 'link',
     target: '_blank',
     rel: 'noopener noreferrer',
   },
   github: {
     label: 'GitHub',
     href: 'https://github.com/VitorAleluia',
-    icon: 'github',
     description: 'Code and open source contributions',
     target: '_blank',
     rel: 'noopener noreferrer',
@@ -47,7 +37,6 @@ const links: LinksMap = {
   linkedin: {
     label: 'LinkedIn',
     href: 'https://linkedin.com/in/vitoraleluia',
-    icon: 'linkedin',
     description: 'Work history and experience',
     target: '_blank',
     rel: 'noopener noreferrer',
@@ -55,13 +44,11 @@ const links: LinksMap = {
   email: {
     label: 'Email',
     href: 'mailto:vitoraleluia@outlook.com',
-    icon: 'email',
     description: 'Direct contact',
   },
   rss: {
     label: 'RSS Feed',
     href: '/rss.xml',
-    icon: 'rss',
     description: 'RSS 2.0 Feed',
   },
 };
@@ -75,9 +62,7 @@ export const siteConfig = {
   bio: 'Software engineer based in Portugal working on systems architecture, distributed backends, and developer tooling.',
   role: 'Software Engineer',
   location: 'Portugal',
-  cvUrl: '/cv',
   avatar: '/images/photo.jpg',
   links,
-  navLinks: [links.blog, links.links, links.cv],
   socialLinks: [links.github, links.linkedin, links.email, links.rss],
 };

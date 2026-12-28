@@ -19,15 +19,15 @@ const {
 
 const dimensionMap = {
   sm: 40,
-  md: 80,
-  lg: 104,
+  md: 100,
+  lg: 120,
   xl: 128,
 };
 
 const sizeClassesMap = {
   sm: 'w-10 h-10',
-  md: 'w-20 h-20',
-  lg: 'w-[6.5rem] h-[6.5rem]',
+  md: 'size-[100px]',
+  lg: 'size-[120px]',
   xl: 'w-32 h-32',
 };
 
@@ -39,7 +39,7 @@ const isLocalAsset = !src || src === '/images/photo.jpg' || typeof src !== 'stri
 const imageAsset = isLocalAsset ? (typeof src === 'object' ? src : defaultAvatar) : null;
 ---
 
-<div class:list={['relative inline-block shrink-0 rounded-full border border-ctp-surface1 overflow-hidden', sizeClasses, className]}>
+<div class:list={['relative inline-block shrink-0 outline outline-rule -outline-offset-1 overflow-hidden', sizeClasses, className]}>
   {imageAsset ? (
     <Image
       src={imageAsset}
@@ -47,7 +47,7 @@ const imageAsset = isLocalAsset ? (typeof src === 'object' ? src : defaultAvatar
       width={dim}
       height={dim}
       densities={[1, 2]}
-      class="w-full h-full rounded-full object-cover bg-ctp-mantle block"
+      class="w-full h-full object-cover bg-panel block"
       loading="eager"
       decoding="async"
     />
@@ -57,12 +57,12 @@ const imageAsset = isLocalAsset ? (typeof src === 'object' ? src : defaultAvatar
       alt={alt}
       width={dim}
       height={dim}
-      class="w-full h-full rounded-full object-cover bg-ctp-mantle block"
+      class="w-full h-full object-cover bg-panel block"
       loading="eager"
       decoding="async"
     />
   ) : (
-    <div class="w-full h-full rounded-full bg-ctp-mantle block" aria-label={alt} role="img">
+    <div class="w-full h-full bg-panel block" aria-label={alt} role="img">
       <!-- Clean Theme-Adaptive SVG avatar placeholder -->
       <svg
         viewBox="0 0 100 100"
@@ -70,11 +70,10 @@ const imageAsset = isLocalAsset ? (typeof src === 'object' ? src : defaultAvatar
         xmlns="http://www.w3.org/2000/svg"
         class="w-full h-full block"
       >
-        <circle cx="50" cy="50" r="49" fill="var(--color-ctp-mantle)" stroke="var(--color-ctp-surface0)" stroke-width="1.5" />
-        <circle cx="50" cy="40" r="17" fill="var(--color-ctp-surface2)" />
+        <circle cx="50" cy="40" r="17" fill="var(--control)" />
         <path
           d="M24 82C24 67.64 35.64 56 50 56C64.36 56 76 67.64 76 82"
-          fill="var(--color-ctp-surface2)"
+          fill="var(--control)"
         />
       </svg>
     </div>

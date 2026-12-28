@@ -34,4 +34,4 @@ On this blog, I will be writing about:
 - **Developer Tooling:** Workflows, compilers, type systems, and building tools that make engineers more productive.
 - **Reflections & Notes:** Real-world lessons from scaling systems and navigating software development.
 
-Feel free to explore the [Links](/links/) page to connect on GitHub, LinkedIn, or via email. Thanks for reading!
+Visit the [home page](https://vitoraleluia.com/#contact) to connect on GitHub, LinkedIn, or via email. Thanks for reading!

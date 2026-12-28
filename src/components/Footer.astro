@@ -1,33 +1,36 @@
 ---
 import { siteConfig } from '../site.config';
-import SocialIcons from './SocialIcons.astro';
+import ThemeToggle from './ThemeToggle.astro';
 
 const currentYear = new Date().getFullYear();
-
-const footerLinks = [siteConfig.links.email, siteConfig.links.rss];
+const footerLinks = [
+  { label: 'Home', href: '/' },
+  { label: 'Posts', href: siteConfig.links.blog.href },
+  { label: 'RSS', href: siteConfig.links.rss.href },
+];
 ---
 
-<footer class="w-full border-t border-ctp-surface0 mt-auto bg-ctp-mantle/30">
-  <div class="w-full max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 py-6 sm:py-7 flex flex-col sm:flex-row items-center justify-between gap-4">
-    <!-- Contact Links (Email and RSS only) -->
-    <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2.5">
+<footer class="w-full border-t border-rule mt-auto">
+  <div class="mx-auto grid w-full max-w-[var(--reading-width)] grid-cols-[1fr_auto] items-center gap-x-4 gap-y-3 px-5 py-5 sm:grid-cols-[1fr_auto_auto] sm:px-7">
+    <nav class="flex flex-wrap items-center gap-x-4 gap-y-2" aria-label="Footer navigation">
       {footerLinks.map((item) => (
         <a
           href={item.href}
-          target={item.href.startsWith('http') ? '_blank' : undefined}
-          rel={item.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-          class="inline-flex items-center gap-2 px-3 py-1.5 text-xs font-medium text-ctp-subtext0 bg-ctp-surface0/40 hover:bg-ctp-surface0 border border-ctp-surface1 hover:border-ctp-peach hover:text-ctp-peach rounded-md transition-colors duration-150 no-underline"
+          aria-current={Astro.url.pathname === item.href ? 'page' : undefined}
+          class="py-1 text-sm text-gold hover:text-ink aria-[current=page]:font-semibold"
         >
-          <SocialIcons icon={item.icon} size={15} />
-          <span>{item.label}</span>
+          {item.label}
         </a>
       ))}
-    </div>
+    </nav>
 
-    <!-- Copyright -->
-    <p class="font-mono text-xs text-ctp-overlay2 m-0 text-center sm:text-right shrink-0">
+    <p class="col-span-2 row-start-2 text-sm text-muted sm:col-span-1 sm:col-start-2 sm:row-start-1 sm:text-right">
       &copy; <span id="footer-year">{currentYear}</span> {siteConfig.name} - Todos os direitos reservados
     </p>
+
+    <div class="col-start-2 row-start-1 justify-self-end sm:col-start-3">
+      <ThemeToggle />
+    </div>
   </div>
 </footer>
 

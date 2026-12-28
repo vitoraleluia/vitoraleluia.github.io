@@ -38,10 +38,10 @@ const countText = `${postCount} ${postCount === 1 ? 'post' : 'posts'}`;
   title={`#${tag}`}
   description={`Articles tagged with #${tag} (${countText})`}
 >
-  <div class="max-w-4xl mx-auto px-4 pt-10 pb-16">
+  <div class="w-full max-w-[var(--reading-width)] mx-auto px-5 sm:px-7 pt-12 pb-20">
     <!-- Breadcrumb navigation -->
     <nav class="mb-6" aria-label="Breadcrumb">
-      <a href="/tags/" class="inline-flex items-center gap-1.5 text-sm font-medium text-ctp-peach hover:underline no-underline">
+      <a href="/tags/" class="inline-flex items-center gap-1.5 text-sm font-medium text-gold hover:underline no-underline">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <line x1="19" y1="12" x2="5" y2="12"></line>
           <polyline points="12 19 5 12 12 5"></polyline>
@@ -50,15 +50,15 @@ const countText = `${postCount} ${postCount === 1 ? 'post' : 'posts'}`;
       </a>
     </nav>
 
-    <header class="mb-10 pb-6 border-b border-ctp-surface0">
-      <h1 class="text-3xl font-bold tracking-tight text-ctp-text font-sans mb-2 m-0">#{tag}</h1>
-      <p class="text-base text-ctp-subtext0 max-w-[48ch] leading-relaxed m-0">
-        Showing all {postCount} {postCount === 1 ? 'article' : 'articles'} tagged with <span class="text-ctp-peach font-mono font-medium">#{tag}</span>.
+    <header class="gold-rule mb-9">
+      <h1 class="page-title">#{tag}</h1>
+      <p class="font-serif text-lg text-muted max-w-[48ch] leading-relaxed">
+        Showing all {postCount} {postCount === 1 ? 'article' : 'articles'} tagged with <span class="text-gold font-medium">#{tag}</span>.
       </p>
     </header>
 
     <!-- Articles List -->
-    <div class="flex flex-col gap-5" id="articles-container">
+    <div class="border-y border-rule divide-y divide-rule" id="articles-container">
       {posts.map((post) => (
         <PostCard post={post} headingLevel="h2" />
       ))}

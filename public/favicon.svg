@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
-  <rect width="128" height="128" rx="28" fill="#121214" />
-  <rect x="3" y="3" width="122" height="122" rx="25" fill="none" stroke="#27272a" stroke-width="3" />
-  <text x="64" y="85" font-family="'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="64" font-weight="800" letter-spacing="-2" fill="#fab387" text-anchor="middle">VA</text>
+  <rect width="128" height="128" fill="#faf6ea" />
+  <!-- Source Serif 4, weight 600 -->
+  <path fill="#29241c" transform="translate(20.29535 104.63118) scale(.122939 -.122939)"
+    d="M310 -3L64 664L210 664L397 103L394 103L433 251L572 664L641 664L408 -3ZM13 606L13 664L326 664L326 606L194 598L138 598ZM461 606L461 664L698 664L698 606L596 598L569 598Z" />
 </svg>

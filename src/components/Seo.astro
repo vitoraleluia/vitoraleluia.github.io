@@ -29,7 +29,7 @@ const shareTitle = isHome
 
 const canonicalUrl = new URL(Astro.url.pathname, siteUrl).href;
 
-const rssUrl = new URL('/rss.xml', siteUrl).href;
+const rssUrl = new URL(siteConfig.links.rss.href, siteUrl).href;
 const sitemapUrl = new URL('/sitemap-index.xml', siteUrl).href;
 
 // Schema.org Structured Data (JSON-LD)

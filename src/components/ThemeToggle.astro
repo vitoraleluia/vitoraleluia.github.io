@@ -5,7 +5,7 @@
 <button
   type="button"
   id="theme-toggle-btn"
-  class="inline-flex items-center justify-center w-9 h-9 p-0 bg-transparent border border-ctp-surface1 rounded-md text-ctp-subtext0 hover:text-ctp-text hover:border-ctp-surface2 hover:bg-ctp-surface0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ctp-peach transition-colors duration-150 cursor-pointer"
+  class="inline-flex items-center justify-center w-9 h-9 p-0 bg-transparent rounded-md text-muted hover:text-ink hover:bg-wash focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold transition-colors duration-150 cursor-pointer"
   data-theme-toggle
   aria-label="Toggle dark/light mode"
   title="Toggle dark/light mode"
@@ -70,7 +70,6 @@
     try {
       localStorage.setItem(storageKey, nextTheme);
     } catch {}
-    updateLabels();
   };
 
   // Wire up theme toggles
@@ -81,6 +80,6 @@
     });
   });
 
-  // Initial update
+  new MutationObserver(updateLabels).observe(document.documentElement, { attributeFilter: ['data-theme'] });
   updateLabels();
 </script>

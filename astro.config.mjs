@@ -7,18 +7,12 @@ import sitemap from '@astrojs/sitemap';
 export default defineConfig({
 	site: 'https://vitoraleluia.com',
 	compressHTML: true,
-	integrations: [
-		sitemap({
-			changefreq: 'weekly',
-			priority: 0.7,
-			lastmod: new Date(),
-		}),
-	],
+	integrations: [sitemap()],
 	prefetch: false,
 	markdown: {
 		shikiConfig: {
 			themes: {
-				light: 'catppuccin-latte',
+				light: 'github-light-high-contrast',
 				dark: 'catppuccin-mocha',
 			},
 			defaultColor: false,

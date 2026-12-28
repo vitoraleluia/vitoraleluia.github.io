@@ -1,15 +1,3 @@
-/* Local Preloaded Core Fonts */
-
-/* Geist - Sans-Serif */
-@font-face {
-  font-family: 'Geist';
-  font-style: normal;
-  font-display: swap;
-  font-weight: 100 900;
-  src: local('Geist'), local('Geist-Regular'), url('/fonts/geist-latin-wght-normal.woff2') format('woff2');
-  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
-}
-
 /* Source Serif 4 - Serif */
 @font-face {
   font-family: 'Source Serif 4';
@@ -28,14 +16,14 @@
   unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
 }
 
-/* Geist Mono - Monospaced */
+/* Fira Code - Monospaced */
 @font-face {
-  font-family: 'Geist Mono';
+  font-family: 'Fira Code';
   font-style: normal;
   font-display: swap;
-  font-weight: 100 900;
-  src: local('Geist Mono'), local('GeistMono-Regular'), url('/fonts/geist-mono-latin-wght-normal.woff2') format('woff2');
-  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+  font-weight: 300 700;
+  src: url('/fonts/fira-code-latin-wght-normal.woff2') format('woff2');
+  unicode-range: U+D,U+20-7E,U+A0-FF,U+131,U+152-153,U+2BC,U+2C6,U+2DA,U+2DC,U+300-301,U+303-304,U+308,U+200B,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2039-203A,U+2044,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF;
 }
 
 @layer base, theme, components, utilities;
@@ -58,212 +46,175 @@ html {
   max-width: 100%;
 }
 
-@theme {
-  --font-sans: 'Geist', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+@theme inline {
   --font-serif: 'Source Serif 4', 'Source Serif Pro', 'Iowan Old Style', 'Bitstream Charter', Charter, Georgia, Cambria, 'Times New Roman', serif;
-  --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-mono: 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  /* Catppuccin Theme Palette Tokens */
-  --color-ctp-rosewater: var(--ctp-rosewater);
-  --color-ctp-flamingo: var(--ctp-flamingo);
-  --color-ctp-pink: var(--ctp-pink);
-  --color-ctp-mauve: var(--ctp-mauve);
-  --color-ctp-red: var(--ctp-red);
-  --color-ctp-maroon: var(--ctp-maroon);
-  --color-ctp-peach: var(--ctp-peach);
-  --color-ctp-yellow: var(--ctp-yellow);
-  --color-ctp-green: var(--ctp-green);
-  --color-ctp-teal: var(--ctp-teal);
-  --color-ctp-sky: var(--ctp-sky);
-  --color-ctp-sapphire: var(--ctp-sapphire);
-  --color-ctp-blue: var(--ctp-blue);
-  --color-ctp-lavender: var(--ctp-lavender);
-  --color-ctp-text: var(--ctp-text);
-  --color-ctp-subtext1: var(--ctp-subtext1);
-  --color-ctp-subtext0: var(--ctp-subtext0);
-  --color-ctp-overlay2: var(--ctp-overlay2);
-  --color-ctp-overlay1: var(--ctp-overlay1);
-  --color-ctp-overlay0: var(--ctp-overlay0);
-  --color-ctp-surface2: var(--ctp-surface2);
-  --color-ctp-surface1: var(--ctp-surface1);
-  --color-ctp-surface0: var(--ctp-surface0);
-  --color-ctp-base: var(--ctp-base);
-  --color-ctp-mantle: var(--ctp-mantle);
-  --color-ctp-crust: var(--ctp-crust);
+  --color-paper: var(--paper);
+  --color-panel: var(--panel);
+  --color-wash: var(--wash);
+  --color-rule: var(--rule);
+  --color-control: var(--control);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-gold: var(--gold);
 }
 
-:root,
+:root {
+  color-scheme: light;
+  --paper: #faf6ea;
+  --panel: #f5efdf;
+  --wash: #eee5d1;
+  --rule: #d3c5a7;
+  --control: #8d7e63;
+  --ink: #29241c;
+  --muted: #605745;
+  --gold: #684208;
+  --reading-width: 43rem;
+}
+
 :root[data-theme='dark'] {
-  /* Catppuccin Mocha Theme Palette (Dark) */
-  --ctp-rosewater: #f5e0dc;
-  --ctp-flamingo: #f2cdcd;
-  --ctp-pink: #f5c2e7;
-  --ctp-mauve: #cba6f7;
-  --ctp-red: #f38ba8;
-  --ctp-maroon: #eba0ac;
-  --ctp-peach: #fab387;
-  --ctp-yellow: #f9e2af;
-  --ctp-green: #a6e3a1;
-  --ctp-teal: #94e2d5;
-  --ctp-sky: #89dceb;
-  --ctp-sapphire: #74c7ec;
-  --ctp-blue: #89b4fa;
-  --ctp-lavender: #b4befe;
-  --ctp-text: #cdd6f4;
-  --ctp-subtext1: #bac2de;
-  --ctp-subtext0: #a6adc8;
-  --ctp-overlay2: #9399b2;
-  --ctp-overlay1: #7f849c;
-  --ctp-overlay0: #6c7086;
-  --ctp-surface2: #585b70;
-  --ctp-surface1: #45475a;
-  --ctp-surface0: #313244;
-  --ctp-base: #1e1e2e;
-  --ctp-mantle: #181825;
-  --ctp-crust: #11111b;
-
-  --nav-height: 3.75rem;
-}
-
-:root[data-theme='light'] {
-  /* Catppuccin Latte Theme Palette (Light) */
-  --ctp-rosewater: #dc8a78;
-  --ctp-flamingo: #dd7878;
-  --ctp-pink: #ea76cb;
-  --ctp-mauve: #8839ef;
-  --ctp-red: #d20f39;
-  --ctp-maroon: #e64553;
-  --ctp-peach: #fe640b;
-  --ctp-yellow: #df8e1d;
-  --ctp-green: #40a02b;
-  --ctp-teal: #179299;
-  --ctp-sky: #04a5e5;
-  --ctp-sapphire: #209fb5;
-  --ctp-blue: #1e66f5;
-  --ctp-lavender: #7287fd;
-  --ctp-text: #11111b;
-  --ctp-subtext1: #313244;
-  --ctp-subtext0: #45475a;
-  --ctp-overlay2: #585b70;
-  --ctp-overlay1: #6c7086;
-  --ctp-overlay0: #7f849c;
-  --ctp-surface2: #acb0be;
-  --ctp-surface1: #bcc0cc;
-  --ctp-surface0: #ccd0da;
-  --ctp-base: #eff1f5;
-  --ctp-mantle: #e6e9ef;
-  --ctp-crust: #dce0e8;
-
-  --nav-height: 3.75rem;
+  color-scheme: dark;
+  --paper: #101a2b;
+  --panel: #141f32;
+  --wash: #1b2940;
+  --rule: #354359;
+  --control: #75849c;
+  --ink: #ece5d7;
+  --muted: #b7bfcc;
+  --gold: #e2bd73;
 }
 
 body {
-  font-family: var(--font-sans);
-  font-size: var(--text-base);
-  background-color: var(--ctp-base);
-  color: var(--ctp-text);
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  overflow-x: clip;
-  max-width: 100%;
-  min-height: 100vh;
+  background: var(--paper);
+  color: var(--ink);
 }
 
-/* Custom Scrollbars */
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
 }
 
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-::-webkit-scrollbar-thumb {
-  background: var(--color-ctp-surface1);
-  border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: var(--color-ctp-surface2);
-}
-
-/* Text Selection */
 ::selection {
-  background: rgba(250, 179, 135, 0.2);
-  color: var(--color-ctp-text);
+  background: color-mix(in srgb, var(--gold) 25%, var(--paper));
+  color: var(--ink);
 }
 
-/* Smooth Transitions */
 @view-transition {
   navigation: auto;
 }
 
-/* Shiki Dual Themes (Catppuccin Mocha & Latte) */
-html[data-theme='dark'] .astro-code,
-html[data-theme='dark'] .astro-code span {
-  color: var(--shiki-dark) !important;
-  background-color: var(--shiki-dark-bg) !important;
-}
-
-html[data-theme='light'] .astro-code,
-html[data-theme='light'] .astro-code span {
-  color: var(--shiki-light) !important;
-  background-color: var(--shiki-light-bg) !important;
-}
-
-/* Code Blocks and Code Tags in Blog Posts */
-.prose pre,
-.astro-code {
-  background-color: var(--ctp-mantle) !important;
-  border: 1px solid var(--ctp-surface0) !important;
-  border-radius: 0.5rem !important;
-  padding: 1rem 1.25rem !important;
-  overflow-x: auto;
-}
-
-.prose pre > code,
-.astro-code > code {
-  background-color: transparent !important;
-  padding: 0 !important;
-  border: 0 !important;
-  font-family: var(--font-mono) !important;
-}
-
-/* Inline code tags use <pre> background color */
-.prose :not(pre) > code {
-  font-family: var(--font-mono) !important;
-  background-color: var(--ctp-mantle) !important;
-  border: 1px solid var(--ctp-surface0) !important;
-  padding: 0.125rem 0.375rem !important;
-  border-radius: 0.25rem !important;
-  font-size: 0.95em !important;
-}
-
-/* Smooth Scrolling & Heading Anchor Offsets for Blog Post TOC */
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
   }
 }
 
-.prose :is(h1, h2, h3, h4, h5, h6)[id] {
-  scroll-margin-top: calc(var(--nav-height, 3.75rem) + 1.5rem);
+.page-title {
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.04;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
 }
 
-.toc-container::-webkit-scrollbar {
-  width: 4px;
+.gold-rule::after {
+  content: '';
+  display: block;
+  width: 3rem;
+  height: 2px;
+  margin-top: 1.75rem;
+  background: var(--gold);
 }
 
-.toc-container::-webkit-scrollbar-thumb {
-  background: var(--color-ctp-surface1);
-  border-radius: 4px;
+.chapter-title {
+  font-size: clamp(1.6rem, 3vw, 2.25rem);
+  line-height: 1.15;
 }
 
-/* Sticky Sidebar Index for Blog Post */
+.chapter-prose {
+  --tw-prose-body: var(--ink);
+  --tw-prose-headings: var(--ink);
+  --tw-prose-lead: var(--muted);
+  --tw-prose-links: var(--gold);
+  --tw-prose-bold: var(--ink);
+  --tw-prose-counters: var(--gold);
+  --tw-prose-bullets: var(--gold);
+  --tw-prose-hr: var(--rule);
+  --tw-prose-quotes: var(--muted);
+  --tw-prose-quote-borders: var(--gold);
+  --tw-prose-captions: var(--muted);
+  --tw-prose-kbd: var(--ink);
+  --tw-prose-code: var(--ink);
+  --tw-prose-pre-code: var(--ink);
+  --tw-prose-th-borders: var(--rule);
+  --tw-prose-td-borders: var(--rule);
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: clamp(1.125rem, 1.06rem + 0.3vw, 1.25rem);
+  line-height: 1.68;
+  max-width: none;
+  overflow-wrap: anywhere;
+}
+
+.chapter-prose :is(h1, h2, h3, h4, h5, h6) {
+  font-weight: 600;
+  letter-spacing: -0.018em;
+  scroll-margin-top: 1.5rem;
+  text-wrap: pretty;
+}
+
+.chapter-prose a {
+  text-decoration-color: color-mix(in srgb, var(--gold) 65%, transparent);
+  text-underline-offset: 0.17em;
+}
+
+.chapter-prose :not(pre) > code {
+  background: var(--wash);
+  border-radius: 0.2rem;
+  padding: 0.1em 0.3em;
+  font-family: var(--font-mono);
+}
+
+.chapter-prose :not(pre) > code::before,
+.chapter-prose :not(pre) > code::after {
+  content: none;
+}
+
+.chapter-prose pre {
+  background-color: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 0.25rem;
+  font-family: var(--font-mono);
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-wrap: normal;
+}
+
+:root[data-theme='dark'] .chapter-prose pre {
+  background-color: var(--panel);
+}
+
+/* Apply the syntax colors for the selected theme. */
+.astro-code,
+.astro-code span {
+  color: var(--shiki-light, var(--ink));
+}
+
+:root[data-theme='dark'] :is(.astro-code, .astro-code span) {
+  color: var(--shiki-dark, var(--ink));
+}
+
+.toc-container {
+  scrollbar-width: thin;
+  scrollbar-color: var(--rule) transparent;
+}
+
 .sidebar-sticky-index {
-  position: -webkit-sticky !important;
-  position: sticky !important;
-  top: calc(var(--nav-height, 3.75rem) + 1.5rem) !important;
-  align-self: flex-start !important;
+  position: sticky;
+  top: 1.5rem;
+  align-self: start;
 }

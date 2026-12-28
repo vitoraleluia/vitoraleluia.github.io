@@ -12,9 +12,9 @@ const toc = headings.filter((h) => h.depth >= 2 && h.depth <= 4);
 ---
 
 {toc.length > 0 && (
-  <nav class="toc-container font-sans text-sm" aria-label="In this page">
-    <div class="flex items-center gap-2 mb-3 text-xs font-mono font-semibold uppercase tracking-wider text-ctp-overlay2">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-ctp-peach">
+  <nav class="font-serif text-sm" aria-label="In this page">
+    <div class="flex items-center gap-2 mb-3 text-xs font-semibold uppercase tracking-wider text-gold">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-gold">
         <line x1="8" y1="6" x2="21" y2="6"></line>
         <line x1="8" y1="12" x2="21" y2="12"></line>
         <line x1="8" y1="18" x2="21" y2="18"></line>
@@ -35,7 +35,7 @@ const toc = headings.filter((h) => h.depth >= 2 && h.depth <= 4);
               href={`#${heading.slug}`}
               data-slug={heading.slug}
               class:list={[
-                'toc-link block py-0.5 no-underline transition-colors duration-150 leading-snug text-ctp-subtext0 hover:text-ctp-peach',
+                'toc-link block py-0.5 no-underline transition-colors duration-150 leading-snug break-words text-muted hover:text-gold',
                 isH3 ? 'pl-3 text-xs' : isH4 ? 'pl-6 text-xs' : 'text-sm'
               ]}
             >
@@ -51,10 +51,10 @@ const toc = headings.filter((h) => h.depth >= 2 && h.depth <= 4);
       <a
         href="#_top"
         id="toc-return-to-top"
-        class="inline-flex items-center gap-1.5 text-xs font-mono text-ctp-subtext0 hover:text-ctp-peach transition-colors duration-150 no-underline cursor-pointer"
+        class="inline-flex items-center gap-1.5 text-xs text-muted hover:text-gold transition-colors duration-150 no-underline cursor-pointer"
         aria-label="Return to top of page"
       >
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="text-ctp-peach shrink-0">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="text-gold shrink-0">
           <line x1="12" y1="19" x2="12" y2="5"></line>
           <polyline points="5 12 12 5 19 12"></polyline>
         </svg>
@@ -87,15 +87,17 @@ const toc = headings.filter((h) => h.depth >= 2 && h.depth <= 4);
 
     if (!headings.length) return;
 
+    const headingOffset = parseFloat(getComputedStyle(headings[0]).scrollMarginTop);
+
     function setActiveLink(activeSlug: string) {
       tocLinks.forEach((link) => {
         const slug = link.getAttribute('data-slug');
         if (slug === activeSlug) {
-          link.classList.add('text-ctp-peach', 'font-medium');
-          link.classList.remove('text-ctp-subtext0');
+          link.classList.add('text-gold', 'font-medium');
+          link.classList.remove('text-muted');
         } else {
-          link.classList.remove('text-ctp-peach', 'font-medium');
-          link.classList.add('text-ctp-subtext0');
+          link.classList.remove('text-gold', 'font-medium');
+          link.classList.add('text-muted');
         }
       });
     }
@@ -114,7 +116,6 @@ const toc = headings.filter((h) => h.depth >= 2 && h.depth <= 4);
 
     function updateActiveHeading() {
       const scrollY = window.scrollY;
-      const headerOffset = 100;
 
       if (scrollY < 120) {
         setActiveLink('');
@@ -125,7 +126,7 @@ const toc = headings.filter((h) => h.depth >= 2 && h.depth <= 4);
       for (let i = 0; i < headings.length; i++) {
         const h = headings[i];
         const top = h.getBoundingClientRect().top;
-        if (top <= headerOffset + 10) {
+        if (top <= headingOffset + 10) {
           activeHeading = h;
         } else {
           break;

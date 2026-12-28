@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Page not found" description="The requested page could not be found.">
+  <Fragment slot="head">
+    <meta name="robots" content="noindex" />
+    <meta http-equiv="refresh" content="5; url=/" />
+  </Fragment>
+
+  <section class="mx-auto w-full max-w-[var(--reading-width)] px-5 pt-14 pb-16 sm:px-7 sm:pt-20">
+    <header class="gold-rule mb-6">
+      <p class="mb-2 text-sm font-semibold text-gold">404</p>
+      <h1 class="page-title">Page not found</h1>
+    </header>
+    <p class="mb-4 text-lg leading-relaxed text-muted">
+      You’ll return to the homepage in 5 seconds.
+    </p>
+    <a href="/" class="text-gold underline underline-offset-4 decoration-gold/70 hover:decoration-gold">
+      Go to the homepage now
+    </a>
+  </section>
+</BaseLayout>

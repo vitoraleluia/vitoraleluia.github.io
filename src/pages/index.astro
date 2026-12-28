@@ -2,82 +2,69 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Avatar from '../components/Avatar.astro';
 import PostCard from '../components/PostCard.astro';
-import SocialIcons from '../components/SocialIcons.astro';
 import { siteConfig } from '../site.config';
 import { getCollection } from 'astro:content';
+import { BriefcaseBusiness, FileText, GitFork, Mail } from '@lucide/astro';
 
 const allPosts = await getCollection('blog', ({ data }) => !data.draft);
 const recentPosts = allPosts
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
   .slice(0, 3);
 
-const emailLink = siteConfig.links.email.href;
-const linkedinLink = siteConfig.links.linkedin.href;
-const githubLink = siteConfig.links.github.href;
+const { cv, github, linkedin, email } = siteConfig.links;
+const profileLinks = [
+  { ...cv, Icon: FileText },
+  { ...github, Icon: GitFork },
+  { ...linkedin, Icon: BriefcaseBusiness },
+  { ...email, label: email.href.slice('mailto:'.length), Icon: Mail },
+];
 ---
 
 <BaseLayout title={siteConfig.title}>
-  <div class="max-w-4xl mx-auto px-4 pt-10 pb-16">
-    <!-- Hero Section -->
-    <section class="flex flex-col sm:flex-row items-start sm:items-center gap-7 sm:gap-9 pb-12 border-b border-ctp-surface0">
-      <div class="shrink-0">
-        <Avatar size="xl" src={siteConfig.avatar} />
+  <div class="w-full max-w-[var(--reading-width)] mx-auto px-5 pt-9 sm:px-7 sm:pt-14 pb-14">
+    <header class="flex items-center justify-between gap-4 mb-5">
+      <div>
+        <h1 class="page-title">{siteConfig.name}</h1>
+        <p class="mt-1.5 text-sm italic text-muted">{siteConfig.role} · {siteConfig.location}</p>
       </div>
-      <div class="flex flex-col gap-2.5">
-        <div class="flex flex-wrap items-center gap-3">
-          <h1 class="text-4xl font-bold tracking-tight text-ctp-text font-sans leading-tight m-0">{siteConfig.name}</h1>
-          <div class="flex items-center gap-1 text-ctp-subtext0" aria-label="Social profiles and email">
-            <a
-              href={emailLink}
-              class="inline-flex items-center justify-center p-1.5 text-ctp-subtext0 hover:text-ctp-peach hover:bg-ctp-surface0/60 rounded-md transition-colors duration-150 no-underline"
-              aria-label="Email"
-              title="Email"
-            >
-              <SocialIcons icon="email" size={20} />
-            </a>
-            <a
-              href={linkedinLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center justify-center p-1.5 text-ctp-subtext0 hover:text-ctp-peach hover:bg-ctp-surface0/60 rounded-md transition-colors duration-150 no-underline"
-              aria-label="LinkedIn"
-              title="LinkedIn"
-            >
-              <SocialIcons icon="linkedin" size={20} />
-            </a>
-            <a
-              href={githubLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center justify-center p-1.5 text-ctp-subtext0 hover:text-ctp-peach hover:bg-ctp-surface0/60 rounded-md transition-colors duration-150 no-underline"
-              aria-label="GitHub"
-              title="GitHub"
-            >
-              <SocialIcons icon="github" size={20} />
-            </a>
-          </div>
-        </div>
-        <p class="text-base text-ctp-subtext1 leading-relaxed m-0">
-          {siteConfig.bio}
-        </p>
-        <p class="text-sm text-ctp-subtext0 leading-normal m-0">
-          I write technical articles about distributed systems, backend reliability, and developer tooling.
-        </p>
-      </div>
-    </section>
+      <Avatar size="lg" src={siteConfig.avatar} alt="" />
+    </header>
 
-    <!-- Recent Posts Section -->
-    <section class="pt-11">
-      <div class="flex justify-between items-baseline mb-6">
-        <div>
-          <h2 class="text-xl font-bold text-ctp-text font-sans m-0">Recent Posts</h2>
-        </div>
-        <a href="/blog/" class="text-sm font-medium text-ctp-peach hover:underline no-underline">
-          All posts &rarr;
+    <div class="space-y-3 text-lg leading-relaxed">
+      <p>I work on systems architecture, distributed backends, and developer tooling.</p>
+      <p>
+        My experience includes web development at Medialivre and software engineering at
+        Capgemini Engineering. I earned a bachelor’s degree in Computer Engineering at the
+        Polytechnic University of Castelo Branco, where I’m now pursuing a master’s.
+      </p>
+    </div>
+
+    <nav id="contact" class="mt-4" aria-label="CV, social profiles, and contact">
+      <ul class="flex flex-wrap gap-x-5 gap-y-2" role="list">
+        {profileLinks.map(({ Icon, ...link }) => (
+          <li>
+            <a
+              href={link.href}
+              target={link.target}
+              rel={link.rel}
+              class="inline-flex items-center gap-1.5 text-gold underline underline-offset-4 decoration-gold/70 hover:decoration-gold"
+            >
+              <Icon size={16} aria-hidden="true" class="shrink-0" />
+              <span>{link.label}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <section class="mt-9" aria-labelledby="recent-posts">
+      <h2 id="recent-posts" class="mb-3 text-2xl font-semibold">
+        <a href={siteConfig.links.blog.href} class="text-gold hover:text-ink">
+          Recent Posts
         </a>
-      </div>
+      </h2>
 
-      <div class="flex flex-col gap-4">
+      <div class="border-y border-rule divide-y divide-rule">
         {recentPosts.map((post) => (
           <PostCard post={post} headingLevel="h3" />
         ))}

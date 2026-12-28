@@ -1,6 +1,5 @@
 ---
 import { siteConfig } from '../site.config';
-import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Preloads from '../components/Preloads.astro';
 import Seo from '../components/Seo.astro';
@@ -27,8 +26,7 @@ const {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
-    <meta name="theme-color" content="#1e1e2e" media="(prefers-color-scheme: dark)" />
-    <meta name="theme-color" content="#eff1f5" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#faf6ea" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
     {/* Critical Preloads */}
@@ -36,6 +34,7 @@ const {
 
     {/* SEO Meta Tags, OpenGraph & Structured Data */}
     <Seo title={title} description={description} post={post} />
+    <slot name="head" />
 
     {/* External Third-Party Scripts */}
     <ExternalScripts />
@@ -43,34 +42,34 @@ const {
     {/* Inline Theme Initializer (Prevents FOUC) */}
     <script is:inline>
       (() => {
-        const storedTheme = typeof localStorage !== 'undefined' ? localStorage.getItem('theme') : null;
-        const systemTheme = () =>
-          typeof window !== 'undefined' &&
-          window.matchMedia &&
-          window.matchMedia('(prefers-color-scheme: light)').matches
-            ? 'light'
-            : 'dark';
+        const root = document.documentElement;
+        const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+        const themeColor = document.querySelector('meta[name="theme-color"]');
 
-        const theme = storedTheme === 'light' || storedTheme === 'dark' ? storedTheme : systemTheme();
-        document.documentElement.dataset.theme = theme;
-
-        if (typeof window !== 'undefined' && window.matchMedia) {
-          window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', (e) => {
-            const stored = localStorage.getItem('theme');
-            if (!stored || (stored !== 'light' && stored !== 'dark')) {
-              document.documentElement.dataset.theme = e.matches ? 'light' : 'dark';
-            }
-          });
+        function updateThemeColor() {
+          themeColor.content = root.dataset.theme === 'dark' ? '#101a2b' : '#faf6ea';
         }
+
+        function applyPreferredTheme() {
+          let savedTheme;
+          try {
+            savedTheme = localStorage.getItem('theme');
+          } catch {}
+          root.dataset.theme = savedTheme === 'light' || savedTheme === 'dark'
+            ? savedTheme
+            : systemTheme.matches ? 'dark' : 'light';
+        }
+
+        applyPreferredTheme();
+        updateThemeColor();
+        systemTheme.addEventListener('change', applyPreferredTheme);
+        new MutationObserver(updateThemeColor).observe(root, { attributeFilter: ['data-theme'] });
       })();
     </script>
   </head>
-  <body class="min-h-screen flex flex-col bg-ctp-base text-ctp-text font-sans antialiased selection:bg-ctp-peach/20 selection:text-ctp-text">
+  <body class="min-h-screen flex flex-col bg-paper text-ink font-serif antialiased">
     <div id="_top" class="absolute top-0 left-0" aria-hidden="true"></div>
-    <header class="h-[3.75rem] px-5 bg-ctp-mantle/95 backdrop-blur-sm border-b border-ctp-surface0 flex items-center fixed top-0 left-0 right-0 z-50">
-      <Header />
-    </header>
-    <main class="grow pt-[3.75rem] flex flex-col w-full max-w-full overflow-x-clip">
+    <main class="grow flex flex-col w-full max-w-full overflow-x-clip">
       <slot />
     </main>
     <Footer />

@@ -12,24 +12,30 @@ const parser = new MarkdownIt({
 });
 
 export async function GET(context: APIContext) {
+  const site = context.site ?? siteConfig.siteUrl;
+  const feedUrl = new URL(siteConfig.links.rss.href, site).href;
   const blog = await getCollection('blog', ({ data }) => !data.draft);
   const sorted = blog.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 
   return rss({
     title: siteConfig.title,
     description: siteConfig.description,
-    site: context.site || 'https://vitoraleluia.com',
+    site,
+    xmlns: {
+      atom: 'http://www.w3.org/2005/Atom',
+      dc: 'http://purl.org/dc/elements/1.1/',
+    },
     items: sorted.map((post) => ({
       title: post.data.title,
       pubDate: post.data.pubDate,
       description: post.data.description,
       link: `/blog/${post.id}/`,
       categories: post.data.tags || [],
-      author: siteConfig.name,
+      customData: `<dc:creator>${parser.utils.escapeHtml(siteConfig.name)}</dc:creator>`,
       content: sanitizeHtml(parser.render(post.body || ''), {
         allowedTags: sanitizeHtml.defaults.allowedTags.concat(['img', 'h1', 'h2', 'h3', 'pre', 'code']),
       }),
     })),
-    customData: `<language>en-us</language>`,
+    customData: `<language>en-us</language><atom:link href="${parser.utils.escapeHtml(feedUrl)}" rel="self" type="application/rss+xml" />`,
   });
 }
