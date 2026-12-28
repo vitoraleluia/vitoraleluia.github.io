@@ -7,8 +7,8 @@
   id="theme-toggle-btn"
   class="inline-flex items-center justify-center w-9 h-9 p-0 bg-transparent rounded-md text-muted hover:text-ink hover:bg-wash focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold transition-colors duration-150 cursor-pointer"
   data-theme-toggle
-  aria-label="Toggle dark/light mode"
-  title="Toggle dark/light mode"
+  aria-label="Alternar entre o tema claro e o tema escuro"
+  title="Alternar entre o tema claro e o tema escuro"
 >
   <!-- Sun icon: shown in dark mode (click to switch to light) -->
   <svg
@@ -56,7 +56,7 @@
 
   const updateLabels = () => {
     const isDark = document.documentElement.dataset.theme !== 'light';
-    const label = isDark ? 'Switch to light mode' : 'Switch to dark mode';
+    const label = isDark ? 'Mudar para o tema claro' : 'Mudar para o tema escuro';
     document.querySelectorAll<HTMLElement>('[data-theme-toggle]').forEach((btn) => {
       btn.setAttribute('aria-label', label);
       btn.setAttribute('title', label);

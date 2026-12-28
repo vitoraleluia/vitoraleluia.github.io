@@ -1,6 +1,7 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import Tags from './Tags.astro';
+import { siteConfig } from '../site.config';
 
 interface Props {
   post: CollectionEntry<'blog'>;
@@ -11,7 +12,7 @@ interface Props {
 const { post, headingLevel = 'h2', class: className = '' } = Astro.props;
 
 function formatDate(date: Date) {
-  return date.toLocaleDateString('en-US', {
+  return date.toLocaleDateString(siteConfig.locale, {
     year: 'numeric',
     month: 'short',
     day: 'numeric',
@@ -23,7 +24,7 @@ const HeadingTag = headingLevel;
 
 <article class:list={['grid gap-x-8 gap-y-1.5 py-5 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-baseline', className]}>
   <HeadingTag class="font-serif text-xl font-semibold leading-tight">
-    <a href={`/blog/${post.id}/`} class="hover:text-gold hover:underline underline-offset-4">
+    <a href={`${siteConfig.links.blog.href}${post.id}/`} class="hover:text-gold hover:underline underline-offset-4">
       {post.data.title}
     </a>
   </HeadingTag>

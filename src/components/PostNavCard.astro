@@ -1,5 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import { siteConfig } from '../site.config';
 
 interface Props {
   post: CollectionEntry<'blog'>;
@@ -9,11 +10,11 @@ interface Props {
 
 const { post, direction, label } = Astro.props;
 const isNext = direction === 'next';
-const defaultLabel = isNext ? 'Newer Post →' : '← Older Post';
+const defaultLabel = isNext ? 'Artigo mais recente →' : '← Artigo mais antigo';
 ---
 
 <a
-  href={`/blog/${post.id}/`}
+  href={`${siteConfig.links.blog.href}${post.id}/`}
   class:list={[
     'min-w-0 flex flex-col gap-1.5 py-5 group',
     isNext ? 'items-end text-right sm:col-start-2 sm:pl-5' : 'sm:pr-5',

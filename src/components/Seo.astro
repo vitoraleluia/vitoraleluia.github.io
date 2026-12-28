@@ -37,6 +37,7 @@ const structuredData = post
   ? {
       '@context': 'https://schema.org',
       '@type': 'BlogPosting',
+      inLanguage: siteConfig.locale,
       headline: post.data.title,
       description: post.data.description,
       datePublished: post.data.pubDate.toISOString(),
@@ -45,6 +46,7 @@ const structuredData = post
   : {
       '@context': 'https://schema.org',
       '@type': 'WebSite',
+      inLanguage: siteConfig.locale,
       name: siteConfig.title,
       url: siteUrl,
       description: siteConfig.description,
@@ -66,7 +68,7 @@ const structuredData = post
 <meta property="og:description" content={description} />
 <meta property="og:url" content={canonicalUrl} />
 <meta property="og:type" content={post ? 'article' : 'website'} />
-<meta property="og:locale" content="en_US" />
+<meta property="og:locale" content={siteConfig.locale.replace('-', '_')} />
 
 <!-- Article-Specific OpenGraph Tags -->
 {post && (

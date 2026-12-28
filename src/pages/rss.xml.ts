@@ -29,13 +29,13 @@ export async function GET(context: APIContext) {
       title: post.data.title,
       pubDate: post.data.pubDate,
       description: post.data.description,
-      link: `/blog/${post.id}/`,
+      link: `${siteConfig.links.blog.href}${post.id}/`,
       categories: post.data.tags || [],
       customData: `<dc:creator>${parser.utils.escapeHtml(siteConfig.name)}</dc:creator>`,
       content: sanitizeHtml(parser.render(post.body || ''), {
         allowedTags: sanitizeHtml.defaults.allowedTags.concat(['img', 'h1', 'h2', 'h3', 'pre', 'code']),
       }),
     })),
-    customData: `<language>en-us</language><atom:link href="${parser.utils.escapeHtml(feedUrl)}" rel="self" type="application/rss+xml" />`,
+    customData: `<language>${siteConfig.locale}</language><atom:link href="${parser.utils.escapeHtml(feedUrl)}" rel="self" type="application/rss+xml" />`,
   });
 }

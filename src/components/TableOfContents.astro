@@ -12,7 +12,7 @@ const toc = headings.filter((h) => h.depth >= 2 && h.depth <= 4);
 ---
 
 {toc.length > 0 && (
-  <nav class="font-serif text-sm" aria-label="In this page">
+  <nav class="font-serif text-sm" aria-label="Nesta página">
     <div class="flex items-center gap-2 mb-3 text-xs font-semibold uppercase tracking-wider text-gold">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-gold">
         <line x1="8" y1="6" x2="21" y2="6"></line>
@@ -22,7 +22,7 @@ const toc = headings.filter((h) => h.depth >= 2 && h.depth <= 4);
         <line x1="3" y1="12" x2="3.01" y2="12"></line>
         <line x1="3" y1="18" x2="3.01" y2="18"></line>
       </svg>
-      <span>In this page</span>
+      <span>Nesta página</span>
     </div>
 
     <ul class="flex flex-col list-none p-0 m-0 space-y-1">
@@ -46,19 +46,19 @@ const toc = headings.filter((h) => h.depth >= 2 && h.depth <= 4);
       })}
     </ul>
 
-    <!-- Return to top button at the end of the index -->
+    <!-- Voltar ao início button at the end of the index -->
     <div class="mt-4 pt-1">
       <a
         href="#_top"
         id="toc-return-to-top"
         class="inline-flex items-center gap-1.5 text-xs text-muted hover:text-gold transition-colors duration-150 no-underline cursor-pointer"
-        aria-label="Return to top of page"
+        aria-label="Voltar ao início da página"
       >
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="text-gold shrink-0">
           <line x1="12" y1="19" x2="12" y2="5"></line>
           <polyline points="5 12 12 5 19 12"></polyline>
         </svg>
-        <span>Return to top</span>
+        <span>Voltar ao início</span>
       </a>
     </div>
   </nav>

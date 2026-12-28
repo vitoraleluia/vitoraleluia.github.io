@@ -31,29 +31,29 @@ interface Props {
 
 const { tag, posts } = Astro.props;
 const postCount = posts.length;
-const countText = `${postCount} ${postCount === 1 ? 'post' : 'posts'}`;
+const countText = `${postCount} ${postCount === 1 ? 'artigo' : 'artigos'}`;
 ---
 
 <BaseLayout
   title={`#${tag}`}
-  description={`Articles tagged with #${tag} (${countText})`}
+  description={`Artigos com a etiqueta #${tag} (${countText})`}
 >
   <div class="w-full max-w-[var(--reading-width)] mx-auto px-5 sm:px-7 pt-12 pb-20">
     <!-- Breadcrumb navigation -->
-    <nav class="mb-6" aria-label="Breadcrumb">
+    <nav class="mb-6" aria-label="Caminho de navegação">
       <a href="/tags/" class="inline-flex items-center gap-1.5 text-sm font-medium text-gold hover:underline no-underline">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <line x1="19" y1="12" x2="5" y2="12"></line>
           <polyline points="12 19 5 12 12 5"></polyline>
         </svg>
-        Back to Tags
+        Voltar às etiquetas
       </a>
     </nav>
 
     <header class="gold-rule mb-9">
       <h1 class="page-title">#{tag}</h1>
       <p class="font-serif text-lg text-muted max-w-[48ch] leading-relaxed">
-        Showing all {postCount} {postCount === 1 ? 'article' : 'articles'} tagged with <span class="text-gold font-medium">#{tag}</span>.
+        {countText} com a etiqueta <span class="text-gold font-medium">#{tag}</span>.
       </p>
     </header>
 

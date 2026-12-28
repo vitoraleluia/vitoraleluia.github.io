@@ -1,12 +1,12 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import Avatar from '../components/Avatar.astro';
-import PostCard from '../components/PostCard.astro';
-import { siteConfig } from '../site.config';
-import { getCollection } from 'astro:content';
-import { BriefcaseBusiness, FileText, GitFork, Mail } from '@lucide/astro';
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Avatar from "../components/Avatar.astro";
+import PostCard from "../components/PostCard.astro";
+import { siteConfig } from "../site.config";
+import { getCollection } from "astro:content";
+import { BriefcaseBusiness, FileText, GitFork, Mail } from "@lucide/astro";
 
-const allPosts = await getCollection('blog', ({ data }) => !data.draft);
+const allPosts = await getCollection("blog", ({ data }) => !data.draft);
 const recentPosts = allPosts
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
   .slice(0, 3);
@@ -16,7 +16,7 @@ const profileLinks = [
   { ...cv, Icon: FileText },
   { ...github, Icon: GitFork },
   { ...linkedin, Icon: BriefcaseBusiness },
-  { ...email, label: email.href.slice('mailto:'.length), Icon: Mail },
+  { ...email, label: email.href.slice("mailto:".length), Icon: Mail },
 ];
 ---
 
@@ -25,21 +25,28 @@ const profileLinks = [
     <header class="flex items-center justify-between gap-4 mb-5">
       <div>
         <h1 class="page-title">{siteConfig.name}</h1>
-        <p class="mt-1.5 text-sm italic text-muted">{siteConfig.role} · {siteConfig.location}</p>
+        <p class="mt-1.5 text-sm italic text-muted">
+          {siteConfig.role} · {siteConfig.location}
+        </p>
       </div>
       <Avatar size="lg" src={siteConfig.avatar} alt="" />
     </header>
 
     <div class="space-y-3 text-lg leading-relaxed">
-      <p>I work on systems architecture, distributed backends, and developer tooling.</p>
       <p>
-        My experience includes web development at Medialivre and software engineering at
-        Capgemini Engineering. I earned a bachelor’s degree in Computer Engineering at the
-        Polytechnic University of Castelo Branco, where I’m now pursuing a master’s.
+        Olá, sou programador <i>web</i> e trabalho para a empresa Medialivre.
+        Tenho trabalhado na modernização de aplicações .NET e no desenvolvimento
+        de APIs e ferramentas para redações.
+      </p>
+      <p>
+        Antes disso, estive na Capgemini Engineering alocado ao projeto da
+        Bouygues Telecom. Sou licenciado em Engenharia Informática pelo
+        Instituto Politécnico de Castelo Branco, onde frequento atualmente o
+        mestrado na mesma área.
       </p>
     </div>
 
-    <nav id="contact" class="mt-4" aria-label="CV, social profiles, and contact">
+    <nav id="contact" class="mt-4" aria-label="Currículo, perfis e contacto">
       <ul class="flex flex-wrap gap-x-5 gap-y-2" role="list">
         {profileLinks.map(({ Icon, ...link }) => (
           <li>
@@ -60,15 +67,19 @@ const profileLinks = [
     <section class="mt-9" aria-labelledby="recent-posts">
       <h2 id="recent-posts" class="mb-3 text-2xl font-semibold">
         <a href={siteConfig.links.blog.href} class="text-gold hover:text-ink">
-          Recent Posts
+          Artigos recentes
         </a>
       </h2>
 
-      <div class="border-y border-rule divide-y divide-rule">
-        {recentPosts.map((post) => (
-          <PostCard post={post} headingLevel="h3" />
-        ))}
-      </div>
+      {recentPosts.length > 0 ? (
+        <div class="border-y border-rule divide-y divide-rule">
+          {recentPosts.map((post) => (
+            <PostCard post={post} headingLevel="h3" />
+          ))}
+        </div>
+      ) : (
+        <p class="text-muted">Não há artigos publicados.</p>
+      )}
     </section>
   </div>
 </BaseLayout>

@@ -42,11 +42,11 @@ The website adapts the `@astrojs/starlight` template away from a documentation f
    - Concise biography, focus areas (distributed systems, architecture, tooling).
    - "Recent Posts" section highlighting the latest articles.
    - Direct links to the blog, links hub, and CV.
-2. **Blog Directory (`/blog`)**:
+2. **Blog Directory (`/post/`)**:
    - Complete directory of published posts.
    - Clean, minimalist rows displaying publication date, title, and summary (no tags, no reading time, and no post counts).
    - RSS feed link badge aligned inline with the "Blog" section title.
-3. **Blog Post Reader (`/blog/[slug]`)**:
+3. **Blog Post Reader (`/post/<slug>/`)**:
    - Optimized for reading comfort (max-width `48rem`).
    - Body typography in `Source Serif 4`.
    - Expressive Code syntax highlighting using `Geist Mono`.
@@ -72,7 +72,7 @@ The website adapts the `@astrojs/starlight` template away from a documentation f
   - Auto-discovery link `<link rel="alternate" type="application/rss+xml" title="Vitor Aleluia" href="/rss.xml" />` injected into every page's `<head>`.
 - **Schema.org Structured Data (JSON-LD)**:
   - Homepage / root pages inject `WebSite` and `Person` schema with biography and social profile links (`sameAs`).
-  - Article pages (`/blog/[slug]`) automatically inject `BlogPosting` schema (headline, description, author, publisher, datePublished, canonical URL) for rich Google search results.
+  - Article pages (`/post/<slug>/`) automatically inject `BlogPosting` schema (headline, description, author, publisher, datePublished, canonical URL) for rich Google search results.
 - **Social Media & OpenGraph Sharing**:
   - 1200x630 branded OpenGraph preview card (`public/og-image.png`) with dark palette and warm amber accents.
   - Linked via `og:image` and `twitter:image` across all pages.

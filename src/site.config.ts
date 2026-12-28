@@ -1,10 +1,4 @@
-export type LinkKey =
-  | 'blog'
-  | 'cv'
-  | 'github'
-  | 'linkedin'
-  | 'email'
-  | 'rss';
+export type LinkKey = "blog" | "cv" | "github" | "linkedin" | "email" | "rss";
 
 export interface Link {
   label: string;
@@ -18,51 +12,53 @@ export type LinksMap = Record<LinkKey, Link>;
 
 const links: LinksMap = {
   blog: {
-    label: 'Blog',
-    href: '/blog/',
+    label: "Artigos",
+    href: "/post/",
   },
   cv: {
-    label: 'CV',
-    href: '/cv',
-    target: '_blank',
-    rel: 'noopener noreferrer',
+    label: "CV (em inglês)",
+    href: "/cv/",
+    target: "_blank",
+    rel: "noopener noreferrer",
   },
   github: {
-    label: 'GitHub',
-    href: 'https://github.com/VitorAleluia',
-    description: 'Code and open source contributions',
-    target: '_blank',
-    rel: 'noopener noreferrer',
+    label: "GitHub",
+    href: "https://github.com/VitorAleluia",
+    description: "Projetos Pessoais",
+    target: "_blank",
+    rel: "noopener noreferrer",
   },
   linkedin: {
-    label: 'LinkedIn',
-    href: 'https://linkedin.com/in/vitoraleluia',
-    description: 'Work history and experience',
-    target: '_blank',
-    rel: 'noopener noreferrer',
+    label: "LinkedIn",
+    href: "https://linkedin.com/in/vitoraleluia",
+    description: "Experiência profissional",
+    target: "_blank",
+    rel: "noopener noreferrer",
   },
   email: {
-    label: 'Email',
-    href: 'mailto:vitoraleluia@outlook.com',
-    description: 'Direct contact',
+    label: "Email",
+    href: "mailto:vitoraleluia@outlook.com",
+    description: "Contacto eletrónico",
   },
   rss: {
-    label: 'RSS Feed',
-    href: '/rss.xml',
-    description: 'RSS 2.0 Feed',
+    label: "Feed RSS",
+    href: "/rss.xml",
+    description: "Feed RSS",
   },
 };
 
 export const siteConfig = {
-  name: 'Vitor Aleluia',
-  title: 'Vitor Aleluia',
-  homeTitle: 'Vitor Aleluia — Software Engineer & Systems Architect',
-  siteUrl: 'https://vitoraleluia.com',
-  description: 'Personal blog covering software engineering, systems architecture, and developer tooling.',
-  bio: 'Software engineer based in Portugal working on systems architecture, distributed backends, and developer tooling.',
-  role: 'Software Engineer',
-  location: 'Portugal',
-  avatar: '/images/photo.jpg',
+  name: "Vitor Aleluia",
+  title: "Vitor Aleluia",
+  homeTitle: "Vitor Aleluia — Programador Web",
+  locale: "pt-PT",
+  siteUrl: "https://vitoraleluia.com",
+  description:
+    "Blog pessoal sobre engenharia de software, desenvolvimento web e ferramentas para programadores.",
+  bio: "Programador em Portugal, com experiência em desenvolvimento web.",
+  role: "Programador Web",
+  location: "Portugal",
+  avatar: "/images/photo.jpg",
   links,
   socialLinks: [links.github, links.linkedin, links.email, links.rss],
 };

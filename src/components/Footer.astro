@@ -4,15 +4,15 @@ import ThemeToggle from './ThemeToggle.astro';
 
 const currentYear = new Date().getFullYear();
 const footerLinks = [
-  { label: 'Home', href: '/' },
-  { label: 'Posts', href: siteConfig.links.blog.href },
+  { label: 'Início', href: '/' },
+  siteConfig.links.blog,
   { label: 'RSS', href: siteConfig.links.rss.href },
 ];
 ---
 
 <footer class="w-full border-t border-rule mt-auto">
   <div class="mx-auto grid w-full max-w-[var(--reading-width)] grid-cols-[1fr_auto] items-center gap-x-4 gap-y-3 px-5 py-5 sm:grid-cols-[1fr_auto_auto] sm:px-7">
-    <nav class="flex flex-wrap items-center gap-x-4 gap-y-2" aria-label="Footer navigation">
+    <nav class="flex flex-wrap items-center gap-x-4 gap-y-2" aria-label="Navegação do rodapé">
       {footerLinks.map((item) => (
         <a
           href={item.href}
