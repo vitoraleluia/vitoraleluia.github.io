@@ -1,4 +1,4 @@
-# Vitor Aleluia’s blog
+# Vitor Aleluia’s personal blog
 
 The source for [vitoraleluia.com](https://vitoraleluia.com), a personal site and technical blog built with Astro. The site includes articles on software engineering, a CV, and an RSS feed.
 
